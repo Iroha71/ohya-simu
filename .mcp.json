@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/home/iroha/.config/herd-lite/bin/php",
+                "/home/iroha/dev/ohya-simu/ohya-simu/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

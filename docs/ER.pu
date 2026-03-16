@@ -1,0 +1,71 @@
+@startuml ER
+title ER図
+
+entity users {
+  *id: integer
+  --
+  *name: varchar(20)
+  *email: varchar(255)
+  *password: varchar(255)
+  *password_confirm: varchar(255)
+}
+
+entity buildings {
+  *id: integer
+  --
+  *name: varchar(50)
+  *popularity: double
+  --
+  *user_id: references(users.id)
+}
+
+entity rooms {
+  *id: integer
+  --
+  *room_number: integer
+  *status: ["vacant", "tenant", "repearing"]
+  --
+  *building_id: references(buildings.id)
+}
+
+entity room_facilities {
+  *id: integer
+  --
+  type: ["Wifi", "オートロック"]
+  --
+  room_id: references(rooms.id)
+}
+
+entity tenats {
+  *id: integer
+  --
+  *name: varchar(30)
+  --
+  personality_id: references(personalities.id)
+}
+
+entity leases {
+  *id: integer
+  --
+  *rent: integer
+  *satisfy: double
+  --
+  *room_id: references(rooms.id)
+  *tenant_id: references(tenats.id)
+}
+
+entity personalities {
+  *id: integer
+  --
+  *name: varchar(50)
+}
+
+users ||--|{ buildings
+buildings ||--|{ rooms
+rooms ||--|{ leases
+tenats ||--|{ leases
+rooms ||--o{ room_facilities
+
+personalities |o--o{ tenats
+
+@enduml
