@@ -23,6 +23,17 @@ services:
             - sail
         depends_on:
             - pgsql
+    web:
+        build:
+            context: '../ohya-simu-front'
+            dockerfile: Dockerfile
+        ports:
+            - '3000:3000'
+        volumes:
+            - '../ohya-simu-front:/app'
+            - '/app/node_modules'
+        networks:
+            - sail
     pgsql:
         image: 'postgres:18-alpine'
         ports:
