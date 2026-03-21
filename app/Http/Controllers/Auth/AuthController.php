@@ -41,7 +41,7 @@ class AuthController extends Controller
         if (! Auth::attempt($request->only('email', 'password'))) {
             return response()->json([
                 'message' => 'The provided credentials are incorrect.',
-            ], 422);
+            ], 401);
         }
 
         $user = Auth::user();

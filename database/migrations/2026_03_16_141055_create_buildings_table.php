@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('buildings', function (Blueprint $table) {
             $table->id();
             $table->string('name', 50);
-            $table->float('populality')->default(0);
-            $table->foreignId('users');
+            $table->float('popularity')->default(0);
+            $table->foreignId('user_id')->constrained();
             $table->timestamps();
         });
     }
